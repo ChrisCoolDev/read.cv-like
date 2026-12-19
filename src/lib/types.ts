@@ -57,7 +57,8 @@ export interface ProfileData {
   avatar: string;
   website: {
     label: string;
-    url: string;
+    url1: string;
+    url2: string;
   };
   status: ProfileStatus;
   about: string;

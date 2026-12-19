@@ -30,12 +30,6 @@ export default async function HomePage() {
       <ProfileHeader profile={profile} />
 
       <CVSection
-        id="education"
-        title="Education"
-        items={profile.sections.education}
-      />
-
-      <CVSection
         id="work-experience"
         title="Work Experience"
         items={profile.sections.workExperience}
@@ -51,6 +45,12 @@ export default async function HomePage() {
         id="side-projects"
         title="Side Projects"
         items={profile.sections.sideProjects}
+      />
+
+      <CVSection
+        id="education"
+        title="Education"
+        items={profile.sections.education}
       />
 
       <CVSection
