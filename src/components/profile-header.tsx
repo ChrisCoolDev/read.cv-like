@@ -44,7 +44,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
               {profile.website.label}
             </a>
             <a
-              href="/Christian_Ludovic_Talekeufouet_fr.pdf"
+              href="/CV_Christian_Ludovic_Talekeufouet_En.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-[24px] items-center justify-center rounded-[12px] bg-[#f6f6f6] px-[10px] text-[12px] leading-none text-[#555555] transition-colors hover:bg-[#efefef] hover:text-[#111111]"
