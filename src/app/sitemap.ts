@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     profile.site.url ||
-    "https://chris.qalive.online"
+    "https://portfolio.lchris.xyz"
   ).replace(/\/+$/, "");
 
   return [
