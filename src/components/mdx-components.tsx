@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import type { ComponentPropsWithoutRef } from "react";
+import type { Components } from "react-markdown";
 
 interface CalloutProps {
   title?: string;
@@ -16,52 +16,47 @@ export function Callout({ title, children }: CalloutProps) {
   );
 }
 
-function MdxLink({
-  href = "",
-  children,
-  ...props
-}: ComponentPropsWithoutRef<"a">) {
-  const isInternal = href.startsWith("/") || href.startsWith("#");
-  if (isInternal) {
+export const markdownComponents: Components = {
+  a: ({ node: _node, href = "", children, ...props }) => {
+    void _node;
+    const isInternal = href.startsWith("/") || href.startsWith("#");
+    if (isInternal) {
+      return (
+        <Link href={href} {...props}>
+          {children}
+        </Link>
+      );
+    }
     return (
-      <Link href={href} {...props}>
+      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
-      </Link>
+      </a>
     );
-  }
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-      {children}
-    </a>
-  );
-}
-
-function MdxImage({ src, alt, ...props }: ComponentPropsWithoutRef<"img">) {
-  return (
-    <figure className="my-6">
-      <img
-        src={src}
-        alt={alt || ""}
-        loading="lazy"
-        className="w-full border border-[#d7d4ce] object-cover"
-        {...props}
-      />
-      {alt && (
-        <figcaption className="mt-2 text-center text-[0.72rem] text-[#5c5c5c]">
-          {alt}
-        </figcaption>
-      )}
-    </figure>
-  );
-}
-
-function MdxH1({ children, ...props }: ComponentPropsWithoutRef<"h2">) {
-  return <h2 {...props}>{children}</h2>;
-}
-
-export const mdxComponents = {
-  a: MdxLink,
-  img: MdxImage,
-  h1: MdxH1,
-  Callout,
+  },
+  img: ({ node: _node, src, alt, ...props }) => {
+    void _node;
+    if (typeof src !== "string" || !src) {
+      return null;
+    }
+    return (
+      <figure className="my-6">
+        <img
+          src={src}
+          alt={alt || ""}
+          loading="lazy"
+          className="w-full border border-[#d7d4ce] object-cover"
+          {...props}
+        />
+        {alt && (
+          <figcaption className="mt-2 text-center text-[0.72rem] text-[#5c5c5c]">
+            {alt}
+          </figcaption>
+        )}
+      </figure>
+    );
+  },
+  h1: ({ node: _node, children, ...props }) => {
+    void _node;
+    return <h2 {...props}>{children}</h2>;
+  },
 };

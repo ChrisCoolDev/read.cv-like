@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import ReactMarkdown from "react-markdown";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { mdxComponents } from "@/components/mdx-components";
+import { markdownComponents } from "@/components/mdx-components";
 import { SiteHeader } from "@/components/site-header";
 import {
   getCmsPostBySlug,
@@ -92,16 +92,13 @@ export default async function BlogPostPage({
           </header>
 
           <div className="markdown-content">
-            <MDXRemote
-              source={post.content}
-              components={mdxComponents}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkGfm],
-                  rehypePlugins: [rehypeSlug],
-                },
-              }}
-            />
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeSlug]}
+              components={markdownComponents}
+            >
+              {post.content}
+            </ReactMarkdown>
           </div>
 
           <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#d7d4ce] pt-6 text-xs text-[#5c5c5c]">
