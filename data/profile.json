@@ -1,92 +1,103 @@
 {
-  "name": "Christian Ludovic",
+  "name": "Christian Ludovic Talekeufouet",
   "handle": "chriscooldev",
-  "role": "Software Engineer & Full-Stack Web Developer",
-  "location": "Gümüşhane, Turkey",
-  "avatar": "/images/avatar.webp",
+  "role": "Full-stack product engineer",
+  "location": "Turkey",
+  "avatar": "/images/avatar-dither.png",
   "website": {
     "label": "github.com/ChrisCoolDev",
     "url": "https://github.com/ChrisCoolDev"
   },
   "status": {
-    "enabled": true,
-    "emoji": "💻",
-    "text": "Open to software engineering & front-end opportunities"
+    "enabled": false,
+    "emoji": "",
+    "text": ""
   },
-  "about": "Software Engineering student and full-stack web developer with 3+ years of hands-on experience building fast, user-centered web products and SaaS platforms with Next.js, TypeScript, and modern UI engineering. Passionate about bridging product design and clean, scalable code.",
+  "about": "I’ve built fintech and commerce products end to end: payment flows, identity checks, and the interface on top. At Connecteur360 I built the transaction and KYC systems for a crowd-investing platform; before that I designed the UI system for Ejara, a crypto savings app in Cameroon. I also wrote Ask, a web framework for Haskell published as eight packages on Hackage, and I run QAlive, a live Q&A product with a paid plan.",
   "site": {
-    "title": "Christian Ludovic",
-    "description": "Software Engineer & Full-Stack Web Developer crafting fast, user-centered web products with Next.js, TypeScript, and thoughtful design.",
-    "url": "http://localhost:3000",
+    "title": "Christian Ludovic Talekeufouet",
+    "description": "Full-stack product engineer designing and building fintech, commerce, and developer tools end to end.",
+    "url": "https://chris.qalive.online",
     "authorEmail": "talchrist10@gmail.com",
-    "rssTitle": "Christian Ludovic — Writing",
-    "rssDescription": "Engineering notes, product thoughts, and essays by Christian Ludovic."
+    "rssTitle": "Christian Ludovic Talekeufouet — Blog",
+    "rssDescription": "Writing about software, systems, and products I am building."
   },
   "sections": {
     "workExperience": [
       {
+        "id": "work-1",
+        "duration": "Jul 2026 - Oct 2026",
+        "title": "Software Engineer Intern",
+        "organization": "Exocoms group",
+        "location": "Paris, France | Remote",
+        "description": "Worked across the stack in a Paris-based product team: REST and GraphQL endpoints on the API side, and the React interfaces that consume them, in a remote agile team.",
+        "url": "https://www.exocoms.fr/"
+      },
+      {
         "id": "work-2",
-        "duration": "Dec 2024 — Feb 2025",
-        "title": "Front-end Developer",
-        "organization": "Yb_digitall",
-        "location": "Remote",
-        "description": "Built responsive, conversion-focused web applications and reusable UI systems using React, Next.js, and Tailwind CSS in close collaboration with product stakeholders."
+        "duration": "Oct 2025 - Jun 2026",
+        "title": "Fullstack Developer",
+        "organization": "Connecteur360 Inc",
+        "location": "Canada | Remote",
+        "description": "Engineered core full-stack features for a multi-currency crowd-investing platform using React, Zustand, Tailwind CSS, and Laravel. Built atomic SQL transaction flows, integrated Stripe payment processing, and developed an in-house custom KYC verification system.",
+        "url": "https://connecteur360.com",
+        "attachments": [
+          {
+            "id": "att-connecteur360",
+            "src": "/images/connecteur360.png",
+            "alt": "Connecteur360 interface"
+          }
+        ]
       },
       {
         "id": "work-3",
-        "duration": "Oct 2022 — Mar 2023",
-        "title": "Junior Product Designer",
-        "organization": "Ejara",
-        "location": "Cameroon",
-        "description": "Designed mobile-first fintech user flows, interactive prototypes, and design system components for a leading Francophone African crypto and savings platform."
+        "duration": "Dec 2024 - May 2025",
+        "title": "Front-end Developer",
+        "organization": "Yb_Digitall",
+        "location": "Turkey | Remote",
+        "description": "Refactored agency web applications using Next.js and built a library of reusable, accessible UI components. Translated product specifications into fast, SEO-friendly web experiences."
       },
       {
         "id": "work-4",
-        "duration": "Jan 2022 — Jul 2022",
+        "duration": "Apr 2023 - Dec 2023",
+        "title": "UI Designer",
+        "organization": "Emani Studio",
+        "location": "Remote",
+        "description": "Designed the user interfaces for the studio's client projects, collaborating closely on clear product flows and crisp visual systems.",
+        "url": "https://emanistudio.framer.website"
+      },
+      {
+        "id": "work-5",
+        "duration": "Oct 2022 - Mar 2023",
+        "title": "Junior Product Designer",
+        "organization": "Ejara",
+        "location": "Cameroon | On-site",
+        "description": "Built and maintained the core UI design system for a mobile crypto and savings application, and designed the desktop interface for Ejara Prime.",
+        "url": "https://ejara.io"
+      },
+      {
+        "id": "work-6",
+        "duration": "Jan 2022 - Jul 2022",
         "title": "Web Designer",
         "organization": "Glom Sarl",
-        "location": "Cameroon",
-        "description": "Crafted brand-aligned corporate websites, landing pages, and responsive layouts from wireframes to production deployment."
+        "location": "Cameroon | Remote",
+        "description": "Designed responsive web interfaces, UI kits, and client landing pages from initial wireframes to developer handoff."
       }
     ],
     "freelance": [
       {
         "id": "freelance-1",
-        "duration": "Jul 2025 — Present",
-        "title": "Freelance Front-end Developer",
-        "organization": "Upwork",
-        "location": "Remote",
-        "description": "Delivering production Next.js, React, and TypeScript interfaces for international clients with a focus on performance, accessibility, and clean component architecture."
-      },
-      {
-        "id": "freelance-2",
-        "duration": "2025",
-        "title": "Front-end Engineer (Contract)",
-        "organization": "Connecteur360",
-        "location": "Remote",
-        "description": "Built the full-stack Next.js & TypeScript B2B SaaS platform connecting African producers with international buyers, including an interactive product catalog and responsive UI.",
-        "url": "https://connecteur360.com",
-        "attachments": [
-          {
-            "id": "freelance-att-1",
-            "src": "/images/connecteur360.png",
-            "alt": "Connecteur360 preview"
-          }
-        ]
-      },
-      {
-        "id": "freelance-3",
         "duration": "2024",
-        "title": "Front-end Developer (Contract)",
+        "title": "Product Designer (Contract)",
         "organization": "Nidouye",
-        "location": "Remote",
-        "description": "Engineered modern responsive interfaces, smooth user journeys, and SEO-friendly pages with Next.js and Tailwind CSS for a French-market real-estate platform.",
+        "location": "France | Remote",
+        "description": "Designed end-to-end user journeys, responsive web interfaces, and a cohesive UI system for a Paris platform matching nannies with families.",
         "url": "https://nidouye.fr",
         "attachments": [
           {
-            "id": "freelance-att-2",
+            "id": "att-nidouye",
             "src": "/images/nidouye.png",
-            "alt": "Nidouye preview"
+            "alt": "Nidouye interface"
           }
         ]
       }
@@ -96,173 +107,67 @@
     "sideProjects": [
       {
         "id": "side-1",
-        "duration": "2025",
-        "title": "QAlive",
-        "description": "Real-time QA & live collaboration web platform built for fast feedback loops and modern product teams.",
-        "url": "https://qalive.ink",
-        "attachments": [
-          {
-            "id": "side-att-1",
-            "src": "/images/qalive.png",
-            "alt": "QAlive preview"
-          }
-        ]
+        "duration": "2026 - now",
+        "title": "Ask_Framework",
+        "description": "API-first web framework built on Haskell and inspired by Laravel, published across eight packages on Hackage.",
+        "url": "https://ask-6ie.pages.dev"
       },
       {
         "id": "side-2",
-        "duration": "2025",
-        "title": "Connecteur360",
-        "description": "B2B SaaS connecting African producers with international buyers — built the full-stack Next.js & TypeScript web platform, interactive product catalog, and responsive UI.",
-        "url": "https://connecteur360.com",
+        "duration": "2025 - now",
+        "title": "QAlive",
+        "description": "Real-time interactive Q&A SaaS used by 1,000+ users across 240 live events, built with Astro, Vue 3, and Supabase.",
+        "url": "https://qalive.online",
         "attachments": [
           {
-            "id": "side-att-2",
-            "src": "/images/connecteur360.png",
-            "alt": "Connecteur360 preview"
+            "id": "att-qalive",
+            "src": "/images/qalive.png",
+            "alt": "QAlive interface"
           }
         ]
       },
       {
         "id": "side-3",
-        "duration": "2024",
-        "title": "Nidouye",
-        "description": "French-market real-estate & lifestyle web platform — engineered modern responsive interfaces, smooth user journeys, and SEO-friendly pages with Next.js and Tailwind CSS.",
-        "url": "https://nidouye.fr",
-        "attachments": [
-          {
-            "id": "side-att-3",
-            "src": "/images/nidouye.png",
-            "alt": "Nidouye preview"
-          }
-        ]
+        "duration": "2026",
+        "title": "Let’s Turn",
+        "description": "Two-player word ladder game with a shared daily puzzle, streaks, and Supabase Realtime.",
+        "url": "https://let-s-turn.qalive.online"
       },
       {
         "id": "side-4",
-        "duration": "2024",
-        "title": "Haku Studio",
-        "description": "Creative digital studio showcase featuring smooth micro-interactions, minimalist typography, and responsive editorial layouts.",
-        "attachments": [
-          {
-            "id": "side-att-4",
-            "src": "/images/haku-studio.png",
-            "alt": "Haku Studio preview"
-          }
-        ]
+        "duration": "2025 - now",
+        "title": "Yumi",
+        "description": "WhatsApp business automation helping merchants in Sub-Saharan Africa manage catalogs, payments, and order tracking.",
+        "url": "https://github.com/ChrisCoolDev/yumi0v2"
       },
       {
         "id": "side-5",
-        "duration": "2024",
-        "title": "Calendar",
-        "description": "Clean interactive scheduling and event management web app focused on speed, keyboard ergonomics, and clarity.",
-        "attachments": [
-          {
-            "id": "side-att-5",
-            "src": "/images/calendar.png",
-            "alt": "Calendar app preview"
-          }
-        ]
-      },
-      {
-        "id": "side-6",
-        "duration": "2023",
-        "title": "Yeezy Clone Web App",
-        "description": "High-contrast e-commerce storefront recreation showcasing minimalist product grids, cart state, and fluid page transitions.",
-        "attachments": [
-          {
-            "id": "side-att-6",
-            "src": "/images/yeezy.png",
-            "alt": "Yeezy Clone Web App preview"
-          }
-        ]
-      },
-      {
-        "id": "side-7",
-        "duration": "2024",
-        "title": "Personal Blog (Astro + Notion)",
-        "description": "Fast static blog & portfolio powered by Astro, MDX, and Notion as a headless CMS — exploring clean typography and minimal developer writing.",
-        "url": "https://sirhc-eight.vercel.app/blog"
+        "duration": "2026",
+        "title": "LogiScan OCR",
+        "description": "Dockerized Python image preprocessing and OCR pipeline for automated Bill of Lading reconciliation.",
+        "url": "https://github.com/ChrisCoolDev/pipeline-preprocessing-image"
       }
     ],
     "education": [
       {
         "id": "edu-1",
-        "duration": "2023 — Present",
-        "title": "B.Sc. in Software Engineering (3rd Year)",
+        "duration": "Turkey",
+        "title": "B.Sc. in Software Engineering",
         "organization": "Gumushane University of Technology",
-        "location": "Gümüşhane, Turkey",
+        "location": "Gumushane",
         "url": "https://www.gumushane.edu.tr/"
       },
       {
         "id": "edu-2",
-        "duration": "2022",
-        "title": "German Language Certificate (B1)",
-        "organization": "SLZ Douala",
-        "location": "Douala, Cameroon",
-        "url": "https://www.slz-douala.org/fr/"
-      },
-      {
-        "id": "edu-3",
-        "duration": "2020 — 2022",
+        "duration": "Cameroon",
         "title": "DUT in Electrical Engineering (Automation & Industrial Computing)",
         "organization": "IUT Fotso Victor",
-        "location": "Bandjoun, Cameroon",
+        "location": "Bandjoun",
         "url": "https://www.univ-dschang.org/iutfv-bandjoun/"
       }
     ],
-    "reading": [
-      {
-        "id": "read-1",
-        "duration": "Reading",
-        "title": "The Design of Everyday Things",
-        "location": "Don Norman",
-        "description": "Timeless principles on affordances, signifiers, and human-centered objects.",
-        "url": "https://example.com"
-      },
-      {
-        "id": "read-2",
-        "duration": "2024",
-        "title": "Creative Selection",
-        "location": "Ken Kocienda",
-        "description": "Inside Apple's demo-driven design process during the original iPhone era.",
-        "url": "https://example.com"
-      },
-      {
-        "id": "read-3",
-        "duration": "2023",
-        "title": "Shape Up",
-        "location": "Ryan Singer",
-        "description": "Stop running in circles and ship work that matters.",
-        "url": "https://basecamp.com/shapeup"
-      }
-    ],
-    "travels": [
-      {
-        "id": "travel-1",
-        "duration": "2024",
-        "title": "Autumn week in Lisbon",
-        "location": "Lisbon, Portugal",
-        "description": "Explored local cafes, coastal trails, and botanical gardens with a film camera.",
-        "attachments": [
-          {
-            "id": "travel-att-1",
-            "src": "/images/attachment-1.png",
-            "alt": "Attachment 1"
-          },
-          {
-            "id": "travel-att-2",
-            "src": "/images/attachment-2.png",
-            "alt": "Attachment 2"
-          }
-        ]
-      },
-      {
-        "id": "travel-2",
-        "duration": "2023",
-        "title": "Alpine trail & field notes",
-        "location": "Chamonix, France",
-        "description": "Three days hiking alpine ridges and sketching in a pocket notebook."
-      }
-    ],
+    "reading": [],
+    "travels": [],
     "contact": [
       {
         "id": "contact-1",
@@ -284,9 +189,9 @@
       },
       {
         "id": "contact-4",
-        "platform": "Spotify",
-        "label": "Coding Playlist",
-        "url": "https://open.spotify.com/playlist/45FT6uGyOpQCgNaqMNSB1I"
+        "platform": "X",
+        "label": "@iamChrisLudovic",
+        "url": "https://x.com/iamChrisLudovic"
       }
     ]
   }

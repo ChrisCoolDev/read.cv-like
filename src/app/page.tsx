@@ -1,151 +1,78 @@
 import Link from "next/link";
-import { CVSection } from "@/components/cv-section";
-import { ProfileHeader } from "@/components/profile-header";
-import { getCmsPosts, getCmsProfile } from "@/lib/notion";
+import { ProjectsSection } from "@/components/projects-section";
+import { SiteHeader } from "@/components/site-header";
+import {
+  getCmsProfile,
+  getHeaderSocials,
+  getProjectsList,
+} from "@/lib/notion";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [profile, posts] = await Promise.all([
-    getCmsProfile(),
-    getCmsPosts(),
-  ]);
+  const profile = await getCmsProfile();
+  const socials = getHeaderSocials(profile);
+  const allProjects = getProjectsList(profile);
+  const featuredProjects = allProjects.slice(0, 5);
 
-  const writingItems = posts
-    .filter((post) => post.featuredOnProfile !== false)
-    .map((post) => ({
-      id: `post-${post.slug}`,
-      duration: post.year,
-      title: post.title,
-      url: `/writing/${post.slug}`,
-      location: post.subtitle,
-    }));
+  const firstName = profile.name.split(" ")[0] || "Christian";
+  const findContact = (key: string) =>
+    profile.sections.contact.find((c) =>
+      c.platform.toLowerCase().includes(key)
+    );
+  const github = findContact("github")?.url || "https://github.com/ChrisCoolDev";
+  const linkedin =
+    findContact("linkedin")?.url || "https://www.linkedin.com/in/worldbychris/";
+  const x = findContact("x")?.url || "https://x.com/iamChrisLudovic";
 
-  const visibleContacts = profile.sections.contact.filter(
-    (item) => !item.hidden
-  );
+  const sentences = (profile.about || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean);
 
   return (
-    <div className="mx-auto flex w-full max-w-[636px] flex-col px-[24px] py-[24px] sm:px-[48px] sm:py-[72px]">
-      <ProfileHeader profile={profile} />
-
-      <CVSection
-        id="work-experience"
-        title="Work Experience"
-        items={profile.sections.workExperience}
+    <>
+      <SiteHeader
+        name={profile.name}
+        role={profile.role}
+        socials={socials}
       />
 
-      <CVSection
-        id="freelance"
-        title="Freelance"
-        items={profile.sections.freelance}
-      />
-
-      <CVSection
-        id="side-projects"
-        title="Side Projects"
-        items={profile.sections.sideProjects}
-      />
-
-      <CVSection
-        id="education"
-        title="Education"
-        items={profile.sections.education}
-      />
-
-      <CVSection
-        id="writing"
-        title="Writing"
-        items={writingItems}
-        headerAction={
-          <div className="flex items-center gap-3 text-[12px] text-[#999999]">
-            <Link
-              href="/writing"
-              className="transition-colors hover:text-[#111111]"
-            >
-              All
-            </Link>
-            <a
-              href="/rss.xml"
-              className="transition-colors hover:text-[#111111]"
-            >
-              RSS
-            </a>
-          </div>
-        }
-      />
-
-      <CVSection
-        id="speaking"
-        title="Speaking"
-        items={profile.sections.speaking}
-      />
-
-      
-
-      
-
-      <CVSection
-        id="reading"
-        title="Reading"
-        items={profile.sections.reading}
-      />
-
-      <CVSection
-        id="travels"
-        title="Travels & Activities"
-        items={profile.sections.travels}
-      />
-
-      {visibleContacts.length > 0 && (
-        <section
-          id="contact"
-          className="flex w-full flex-col items-start pt-[60px]"
-        >
-          <h2 className="text-[14px] font-normal leading-[26px] tracking-[0.021px] text-[#111111]">
-            Contact
-          </h2>
-
-          <div className="flex w-full flex-col">
-            {visibleContacts.map((item, idx) => {
-              const isInternal = item.url.startsWith("/");
-              return (
-                <div
-                  key={item.id}
-                  className={`flex w-full flex-col sm:flex-row sm:items-start ${
-                    idx === 0 ? "pt-[24px] pb-[8px]" : "py-[8px]"
-                  }`}
-                >
-                  <div className="shrink-0 sm:w-[124.5px] sm:pr-[36px]">
-                    <span className="text-[14px] leading-[1.6] tracking-[0.021px] text-[#999999]">
-                      {item.platform}
-                    </span>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    {isInternal ? (
-                      <Link
-                        href={item.url}
-                        className="text-[14px] leading-[1.6] tracking-[0.021px] text-[#111111] underline decoration-transparent underline-offset-[3px] transition-colors hover:decoration-[#999999]"
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#111111] text-[14px] leading-[1.6] tracking-[0.021px] underline decoration-transparent underline-offset-[3px] transition-colors hover:decoration-[#999999]"
-                      >
-                        {item.label}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      <main className="page-shell">
+        <section className="about-intro" aria-label="Introduction">
+          <article className="intro-prose">
+            <p>
+              Hi, I&apos;m {firstName}, a full-stack product engineer who designs
+              and builds software end to end.
+            </p>
+            {sentences[0] && <p>{sentences[0]}</p>}
+            {sentences[1] && <p>{sentences[1]}</p>}
+            {sentences[2] && <p>{sentences[2]}</p>}
+            <p>
+              Outside work, I write notes about systems and products I am
+              building. Read{" "}
+              <Link href="/about">more about me</Link>, explore my{" "}
+              <Link href="/blog">blog</Link>, or find me on{" "}
+              <a href={github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              ,{" "}
+              <a href={linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              , and{" "}
+              <a href={x} target="_blank" rel="noreferrer">
+                X
+              </a>
+              . I&apos;m open to thoughtful engineering work and collaborations,
+              so you can also <Link href="/contact">send me a message</Link>.
+            </p>
+          </article>
         </section>
-      )}
-    </div>
+
+        <ProjectsSection projects={featuredProjects} moreHref="/projects" />
+      </main>
+    </>
   );
 }

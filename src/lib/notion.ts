@@ -9,9 +9,11 @@ import type {
   Attachment,
   ContactItem,
   CVSectionItem,
+  HeaderSocial,
   Post,
   PostSummary,
   ProfileData,
+  ProjectEntry,
 } from "./types";
 
 const NOTION_API_BASE = "https://api.notion.com/v1";
@@ -605,7 +607,7 @@ export async function getCmsPosts(): Promise<PostSummary[]> {
     }
   );
 
-  if (!res) {
+  if (!res || res.results.length === 0) {
     return fallback;
   }
 
@@ -675,4 +677,105 @@ export async function getCmsPostsWithContent(): Promise<Post[]> {
     })
   );
   return fullPosts;
+}
+
+function cleanTitle(raw: string): string {
+  return raw.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function shortDescription(raw: string | undefined): string {
+  if (!raw) return "";
+  const clean = raw.replace(/\s+/g, " ").trim();
+  return clean.split(/(?<=[.!?])\s+/)[0] || clean;
+}
+
+export function getHeaderSocials(profile: ProfileData): HeaderSocial[] {
+  const socials: HeaderSocial[] = [];
+  for (const item of profile.sections.contact) {
+    if (item.hidden || !item.url || item.url === "#") continue;
+    const probe = `${item.platform} ${item.label} ${item.url}`.toLowerCase();
+    const kind: HeaderSocial["kind"] = probe.includes("github")
+      ? "github"
+      : probe.includes("linkedin")
+        ? "linkedin"
+        : probe.includes("twitter") || probe.includes("x.com") || item.platform.toLowerCase() === "x"
+          ? "x"
+          : probe.includes("mail")
+            ? "email"
+            : "link";
+    if (kind === "email") continue; // Email lives on Contact page, keeping the exact 3-icon header row (GitHub, LinkedIn, X)
+    socials.push({
+      id: item.id,
+      title: item.platform,
+      url: item.url,
+      kind,
+    });
+  }
+  const order: Record<HeaderSocial["kind"], number> = {
+    github: 1,
+    linkedin: 2,
+    x: 3,
+    email: 4,
+    link: 5,
+  };
+  return socials.sort((a, b) => order[a.kind] - order[b.kind]).slice(0, 3);
+}
+
+export function getProjectsList(profile: ProfileData): ProjectEntry[] {
+  const seen = new Set<string>();
+  const list: ProjectEntry[] = [];
+
+  for (const item of profile.sections.sideProjects) {
+    const name = cleanTitle(item.title);
+    const key = name.toLowerCase();
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+
+    const localMatch =
+      key.includes("qalive")
+        ? "/images/qalive.png"
+        : key.includes("connecteur360")
+          ? "/images/connecteur360.png"
+          : key.includes("nidouye")
+            ? "/images/nidouye.png"
+            : undefined;
+
+    list.push({
+      id: item.id,
+      name,
+      description: shortDescription(item.description),
+      details: item.description?.trim(),
+      url: item.url || "https://github.com/ChrisCoolDev",
+      duration: item.duration,
+      image: localMatch || item.attachments?.[0]?.src,
+    });
+  }
+
+  for (const item of [...profile.sections.workExperience, ...profile.sections.freelance]) {
+    const rawOrg = cleanTitle(item.organization || "");
+    const key = rawOrg.toLowerCase();
+    if (
+      !rawOrg ||
+      seen.has(key) ||
+      (!key.includes("connecteur360") && !key.includes("nidouye"))
+    ) {
+      continue;
+    }
+    seen.add(key);
+    const localMatch = key.includes("connecteur360")
+      ? "/images/connecteur360.png"
+      : "/images/nidouye.png";
+
+    list.push({
+      id: item.id,
+      name: rawOrg,
+      description: shortDescription(item.description),
+      details: item.description?.trim(),
+      url: item.url || "https://github.com/ChrisCoolDev",
+      duration: item.duration,
+      image: localMatch,
+    });
+  }
+
+  return list;
 }

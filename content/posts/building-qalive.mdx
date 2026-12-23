@@ -1,0 +1,33 @@
+---
+title: "Running a live Q&A tool across 240 events"
+subtitle: "Notes on keeping Supabase realtime calm, latency low, and pricing simple on QAlive."
+date: "2026-10-18"
+published: true
+tags: ["product", "realtime"]
+featuredOnProfile: true
+---
+
+When I started building QAlive, the goal was narrow: give a speaker a link they could paste into a slide deck so the room could ask and upvote questions without downloading an app or creating an account.
+
+Two hundred and forty live events later, most of the engineering work turned out to be about restraint rather than scale.
+
+## Keeping the read path boring
+
+Every room view loads a snapshot of approved questions over HTTP first, then opens a single realtime channel for inserts, updates, and moderation toggles. Separating the initial load from the subscription kept cold opens predictable even on crowded conference Wi-Fi.
+
+```ts
+const channel = supabase
+  .channel(`room:${roomId}`)
+  .on("postgres_changes", { event: "*", schema: "public", table: "questions" }, applyDelta)
+  .subscribe();
+```
+
+When a client reconnects after a drop, it re-fetches only rows changed after the last seen timestamp instead of tearing down the whole list.
+
+## Moderation as the real product
+
+Speakers rarely remember the fastest WebSocket. They remember whether a noisy question hit the projector. Building a single-screen moderation queue with optimistic toggles and clear keyboard actions mattered more than any animation I tried early on.
+
+## Hosting close to the room
+
+Deploying the Astro and Vue frontend on Cloudflare Pages alongside Edge Functions kept assets warm worldwide with very little operational overhead. One person runs the product, answers support emails, and ships fixes between university classes—so boring defaults keep paying off.

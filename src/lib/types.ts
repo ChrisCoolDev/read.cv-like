@@ -75,6 +75,23 @@ export interface ProfileData {
   };
 }
 
+export interface ProjectEntry {
+  id: string;
+  name: string;
+  description: string;
+  details?: string;
+  url: string;
+  duration?: string;
+  image?: string;
+}
+
+export interface HeaderSocial {
+  id: string;
+  title: string;
+  url: string;
+  kind: "github" | "linkedin" | "x" | "email" | "link";
+}
+
 export interface PostFrontmatter {
   title: string;
   subtitle?: string;

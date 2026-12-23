@@ -9,13 +9,9 @@ interface CalloutProps {
 
 export function Callout({ title, children }: CalloutProps) {
   return (
-    <aside className="my-6 rounded-[12px] border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3.5 text-[13.5px] leading-[1.6] text-[var(--text-2)]">
-      {title && (
-        <p className="mb-1 font-medium text-[var(--text-1)]">{title}</p>
-      )}
-      <div className="[&>p]:my-1 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
-        {children}
-      </div>
+    <aside className="my-5 border-l-2 border-[#d7d4ce] pl-4 text-[0.8rem] leading-[1.65] text-[#5c5c5c]">
+      {title && <p className="mb-1 font-semibold text-[#252525]">{title}</p>}
+      <div>{children}</div>
     </aside>
   );
 }
@@ -40,21 +36,18 @@ function MdxLink({
   );
 }
 
-function MdxImage({
-  src,
-  alt,
-  ...props
-}: ComponentPropsWithoutRef<"img">) {
+function MdxImage({ src, alt, ...props }: ComponentPropsWithoutRef<"img">) {
   return (
     <figure className="my-6">
       <img
         src={src}
         alt={alt || ""}
-        className="w-full rounded-[10px] border border-[var(--border)] object-cover"
+        loading="lazy"
+        className="w-full border border-[#d7d4ce] object-cover"
         {...props}
       />
       {alt && (
-        <figcaption className="mt-2 text-center text-[12px] text-[var(--text-3)]">
+        <figcaption className="mt-2 text-center text-[0.72rem] text-[#5c5c5c]">
           {alt}
         </figcaption>
       )}
@@ -62,8 +55,13 @@ function MdxImage({
   );
 }
 
+function MdxH1({ children, ...props }: ComponentPropsWithoutRef<"h2">) {
+  return <h2 {...props}>{children}</h2>;
+}
+
 export const mdxComponents = {
   a: MdxLink,
   img: MdxImage,
+  h1: MdxH1,
   Callout,
 };

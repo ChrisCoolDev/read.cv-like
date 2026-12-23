@@ -1,0 +1,35 @@
+---
+title: "Why I wrote an API-first web framework in Haskell"
+subtitle: "Bringing Laravel's ergonomics to Haskell's type system across eight Hackage packages."
+date: "2026-09-29"
+published: true
+tags: ["haskell", "systems"]
+featuredOnProfile: true
+---
+
+I spend most days shipping TypeScript, React, and Laravel APIs. Writing Haskell at the same time kept making one gap obvious: Haskell gives you remarkable guarantees at compile time, yet starting a plain JSON API still asks you to assemble half a dozen loosely connected libraries before your first route responds.
+
+Ask is my attempt to close that gap—eight focused packages on Hackage built around a familiar, cohesive developer experience.
+
+## Designing from the route handler backwards
+
+Before designing internals, I wrote the handler code I wished existed: explicit routes, typed request validation, straightforward middleware, and clear JSON responses with zero magic reflection.
+
+```haskell
+router :: Router ()
+router = do
+  get "/health" healthHandler
+  group "/v1" $ do
+    get "/projects" listProjects
+    post "/projects" createProject
+```
+
+Everything underneath exists to keep that surface small and predictable. If an abstraction saved ten lines inside the framework but made a compiler error harder to read for a user, I cut it.
+
+## Splitting into small packages
+
+Keeping Ask split across eight packages on Hackage forced clear boundaries between routing, configuration, database helpers, and HTTP plumbing. Each piece can be read in one sitting, versioned carefully, and replaced without rewriting the whole stack.
+
+## What building it changed in my day job
+
+Writing a framework sharpens how you read the ones you use every day. After wrestling with error contexts, middleware ordering, and startup config in Haskell, my Laravel and Next.js code got noticeably flatter and easier to debug.

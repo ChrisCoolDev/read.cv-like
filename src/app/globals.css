@@ -1,219 +1,653 @@
 @import "tailwindcss";
 
 :root {
-  --backgroundcolor: #ffffff;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-elevated: #f6f6f6;
-  --surface-hover: #efefef;
-  --grey1: #111111;
-  --grey2: #555555;
-  --grey3: #999999;
-  --wash2: #f6f6f6;
-  --text-1: #111111;
-  --text-2: #555555;
-  --text-3: #999999;
-  --accent-pill: #f6f6f6;
-  --border: #e5e5e5;
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --code-bg: #f6f6f6;
+  color-scheme: light;
+  --font-primary: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bg-primary: #fbfaf7;
+  --bg-secondary: #f1efe9;
+  --bg-tertiary: #ffffff;
+  --text-color: #252525;
+  --text-muted: #5c5c5c;
+  --text-dim: #686868;
+  --border-color: #d7d4ce;
+  --hover-bg: #f1efe9;
+  --accent: #f94e19;
 }
 
 @theme inline {
-  --font-sans: var(--font-golos), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
-  background-color: #ffffff;
-  color: #111111;
+  background-color: var(--bg-primary);
+  color: var(--text-color);
+  font-family: var(--font-primary);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #ffffff;
-  color: #111111;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.6;
-  letter-spacing: 0.021px;
+  background-color: var(--bg-primary);
+  color: var(--text-color);
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  line-height: 1.8em;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body.editorial-page {
+  min-height: 100dvh;
+}
+
 ::selection {
-  background-color: #111111;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
-/* Read.cv editorial MDX prose */
-.prose-readcv {
-  color: #555555;
-  font-size: 14px;
-  line-height: 1.72;
-  letter-spacing: 0.015em;
+/* === Exact obiabo.dev header & centred editorial column === */
+.site-header {
+  margin: 0 auto;
+  max-width: 39rem;
+  padding: 2.25rem 1.25rem 0;
 }
 
-.prose-readcv > *:first-child {
-  margin-top: 0;
+.site-header header {
+  align-items: center;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
 }
 
-.prose-readcv h1,
-.prose-readcv h2,
-.prose-readcv h3,
-.prose-readcv h4 {
-  color: #111111;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  scroll-margin-top: 48px;
+.page-shell {
+  margin: 0 auto;
+  max-width: 39rem;
+  padding: 1.75rem 1.25rem 4rem;
 }
 
-.prose-readcv h1 {
-  font-size: 20px;
-  line-height: 1.35;
-  margin-top: 2.25rem;
-  margin-bottom: 0.85rem;
+.identity {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.75rem;
 }
 
-.prose-readcv h2 {
-  font-size: 16px;
-  line-height: 1.45;
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
+.avatar-ring {
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 58px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+  width: 58px;
 }
 
-.prose-readcv h3 {
-  font-size: 14.5px;
-  line-height: 1.5;
-  margin-top: 1.65rem;
-  margin-bottom: 0.5rem;
-}
-
-.prose-readcv p {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-
-.prose-readcv strong {
-  color: #111111;
-  font-weight: 500;
-}
-
-.prose-readcv a {
-  color: #111111;
-  text-decoration: underline;
-  text-decoration-color: #999999;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 150ms ease;
-}
-
-.prose-readcv a:hover {
-  text-decoration-color: #111111;
-}
-
-.prose-readcv ul,
-.prose-readcv ol {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  padding-left: 1.25rem;
-}
-
-.prose-readcv ul {
-  list-style-type: disc;
-}
-
-.prose-readcv ol {
-  list-style-type: decimal;
-}
-
-.prose-readcv li {
-  margin-top: 0.4rem;
-  margin-bottom: 0.4rem;
-  padding-left: 0.2rem;
-}
-
-.prose-readcv li::marker {
-  color: #999999;
-}
-
-.prose-readcv blockquote {
-  margin: 1.5rem 0;
-  padding-left: 1rem;
-  border-left: 2px solid #e5e5e5;
-  color: #111111;
-  font-style: normal;
-}
-
-.prose-readcv blockquote p {
-  margin: 0.25rem 0;
-}
-
-.prose-readcv code {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  background-color: #f6f6f6;
-  color: #111111;
-  padding: 0.15rem 0.38rem;
-  border-radius: 5px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.prose-readcv pre {
-  margin: 1.5rem 0;
-  padding: 1rem 1.15rem;
-  background-color: #f6f6f6;
-  border: 1px solid #e5e5e5;
-  border-radius: 10px;
-  overflow-x: auto;
-  line-height: 1.55;
-}
-
-.prose-readcv pre code {
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-size: 12.5px;
-  color: #111111;
-}
-
-.prose-readcv hr {
-  border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  margin: 2rem 0;
-}
-
-.prose-readcv img {
-  border-radius: 8px;
-  border: 1px solid #e5e5e5;
-  margin: 1.5rem 0;
-  max-width: 100%;
-  height: auto;
-}
-
-.prose-readcv table {
+.avatar-ring img {
+  border-radius: 50%;
+  display: block;
+  height: 100%;
+  image-rendering: pixelated;
+  object-fit: cover;
   width: 100%;
-  border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 13px;
 }
 
-.prose-readcv th,
-.prose-readcv td {
-  text-align: left;
-  padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+.identity-details {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
-.prose-readcv th {
-  color: #111111;
-  font-weight: 500;
+.identity-details > a {
+  color: var(--text-color);
+  display: grid;
+  text-decoration: none;
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.identity strong {
+  color: var(--text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.identity small {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.social-links a {
+  align-items: center;
+  color: var(--text-muted);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 1.5rem;
+  min-width: 1.5rem;
+  transition: color 140ms ease;
+}
+
+.social-links svg {
+  fill: currentColor;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--text-color);
+}
+
+.social-links a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0.25rem;
+}
+
+.header-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+/* === Exact obiabo.dev navigation (fixed left sidebar on >= 75rem, circular menu on mobile) === */
+.mobile-navigation {
+  position: relative;
+}
+
+.desktop-navigation {
   display: none;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.mobile-navigation summary {
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  height: 2.25rem;
+  justify-content: center;
+  list-style: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+  width: 2.25rem;
+}
+
+.mobile-navigation summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-navigation summary span {
+  background: var(--text-color);
+  display: block;
+  height: 1px;
+  transition: transform 180ms ease, opacity 180ms ease;
+  width: 0.85rem;
+}
+
+.mobile-navigation summary:hover,
+.mobile-navigation summary:focus-visible,
+.mobile-navigation[open] summary {
+  background: var(--bg-secondary);
+  border-color: var(--text-muted);
+}
+
+.mobile-navigation summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
+.mobile-navigation[open] summary span:nth-child(1) {
+  transform: translateY(0.28rem) rotate(45deg);
+}
+
+.mobile-navigation[open] summary span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-navigation[open] summary span:nth-child(3) {
+  transform: translateY(-0.28rem) rotate(-45deg);
+}
+
+.mobile-navigation nav {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  display: grid;
+  min-width: 12rem;
+  padding: 0.45rem;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 20;
+}
+
+.mobile-navigation a {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 0.5rem 0.65rem;
+  text-decoration: none;
+}
+
+.mobile-navigation a:hover,
+.mobile-navigation a:focus-visible,
+.mobile-navigation a[aria-current="page"] {
+  background: var(--bg-primary);
+  color: var(--text-color);
+}
+
+.mobile-navigation a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (min-width: 75rem) {
+  .mobile-navigation {
+    display: none;
+  }
+
+  .desktop-navigation {
+    display: flex;
+    flex-direction: column;
+    inset-block: 7rem 1.5rem;
+    inset-inline-start: clamp(1rem, 4vw, 3rem);
+    overflow-y: auto;
+    position: fixed;
+    width: 12rem;
+    z-index: 10;
+  }
+
+  .desktop-navigation a {
+    align-items: center;
+    color: var(--text-muted);
+    display: flex;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: 2.25rem;
+    padding-inline: 0.5rem;
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+
+  .desktop-navigation a:last-child {
+    margin-top: auto;
+  }
+
+  .desktop-navigation a:hover,
+  .desktop-navigation a:focus-visible,
+  .desktop-navigation a[aria-current="page"] {
+    color: var(--text-color);
+  }
+
+  .desktop-navigation a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.35rem;
+  }
+
+  .desktop-navigation a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-header {
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .site-header header {
+    gap: 0.5rem;
+  }
+
+  .identity {
+    gap: 0.5rem;
+  }
+
+  .identity strong {
+    font-size: 0.72rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+}
+
+/* === Exact obiabo.dev intro section === */
+.about-intro {
+  margin-bottom: 4rem;
+}
+
+.intro-prose p {
+  color: var(--text-color);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.intro-prose p + p {
+  margin-top: 1.5rem;
+}
+
+.intro-prose a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 0.2rem;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.intro-prose a:hover,
+.intro-prose a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.intro-prose a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* === Exact obiabo.dev projects section & native dialog === */
+.projects {
+  margin-bottom: 4rem;
+  scroll-margin-top: 2rem;
+}
+
+.projects > h1,
+.projects > h2 {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 1.15rem;
+}
+
+.projects-intro,
+.projects-empty {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  margin: -0.7rem 0 1.5rem;
+}
+
+.more-projects {
+  color: var(--text-color);
+  display: inline-block;
+  font-size: 0.76rem;
+  margin-top: 0.2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  transition: color 140ms ease;
+}
+
+.more-projects:hover,
+.more-projects:focus-visible {
+  color: var(--accent);
+}
+
+.projects ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.projects li {
+  margin-bottom: 1.45rem;
+}
+
+.project-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.project-trigger:hover .project-name,
+.project-trigger:focus-visible .project-name {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.project-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.3rem;
+}
+
+.project-name {
+  color: var(--text-color);
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 0.2rem;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.project-description {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  margin-top: 0.15rem;
+}
+
+.project-dialog {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  margin: auto;
+  max-height: min(85dvh, 46rem);
+  max-width: min(34rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.project-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-heading {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.dialog-kicker {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.dialog-close {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  color: var(--text-color);
+}
+
+.project-dialog h3 {
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 1.5rem 0 1rem;
+}
+
+.dialog-copy p {
+  color: var(--text-color);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+}
+
+.dialog-image {
+  border: 1px solid var(--border-color);
+  display: block;
+  height: auto;
+  margin: 1rem 0 1.25rem;
+  max-width: 100%;
+  width: 100%;
+}
+
+.project-visit {
+  color: var(--text-color);
+  display: inline-flex;
+  font-size: 0.82rem;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.project-visit:hover,
+.project-visit:focus-visible {
+  color: var(--accent);
+}
+
+/* === Exact obiabo.dev markdown / about / article prose === */
+.markdown-content > * + * {
+  margin-top: 1rem;
+}
+
+.markdown-content p {
+  color: var(--text-color);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.markdown-content h2 {
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 2rem;
+}
+
+.markdown-content h3,
+.markdown-content h4 {
+  color: var(--text-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1.5rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  color: var(--text-color);
+  margin-left: 1.25rem;
+  padding-left: 0.5rem;
+}
+
+.markdown-content ul {
+  list-style: disc;
+}
+
+.markdown-content ol {
+  list-style: decimal;
+}
+
+.markdown-content li {
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.markdown-content li + li {
+  margin-top: 0.35rem;
+}
+
+.markdown-content a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 3px;
+}
+
+.markdown-content a:hover,
+.markdown-content a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.markdown-content strong {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.markdown-content blockquote {
+  border-left: 2px solid var(--border-color);
+  color: var(--text-muted);
+  padding-left: 1rem;
+}
+
+.markdown-content :not(pre) > code {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.08rem 0.3rem;
+}
+
+.markdown-content pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.65;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+.about-content {
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-navigation summary,
+  .mobile-navigation summary span {
+    transition: none;
+  }
 }

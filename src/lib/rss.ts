@@ -80,10 +80,11 @@ export function buildRssFeedXml(
   posts: Post[],
   baseUrl?: string
 ): string {
-  const siteUrl = (baseUrl || profile.site.url || "http://localhost:3000").replace(
-    /\/+$/,
-    ""
-  );
+  const siteUrl = (
+    baseUrl ||
+    profile.site.url ||
+    "https://chris.qalive.online"
+  ).replace(/\/+$/, "");
   const feedUrl = `${siteUrl}/rss.xml`;
   const lastBuildDate =
     posts.length > 0
@@ -92,7 +93,7 @@ export function buildRssFeedXml(
 
   const itemsXml = posts
     .map((post) => {
-      const postUrl = `${siteUrl}/writing/${post.slug}`;
+      const postUrl = `${siteUrl}/blog/${post.slug}`;
       const categoriesXml = post.tags
         .map((tag) => `      <category>${escapeXml(tag)}</category>`)
         .join("\n");

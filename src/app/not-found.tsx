@@ -1,31 +1,29 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-[70vh] w-full max-w-[636px] flex-col justify-center px-[24px] py-[48px] sm:px-[48px]">
-      <p className="text-[13px] text-[#999999]">404</p>
-      <h1 className="mt-1 text-[20px] font-normal tracking-[-0.1px] text-[#111111]">
+    <main className="page-shell pt-24">
+      <p className="text-xs text-[#f94e19]">404</p>
+      <h1 className="mt-2 text-lg font-semibold text-[#252525]">
         Page not found
       </h1>
-      <p className="mt-2 text-[14px] leading-[1.6] text-[#555555]">
+      <p className="mt-2 text-[0.82rem] leading-[1.6] text-[#5c5c5c]">
         This page may have been moved or unpublished.
       </p>
-      <div className="mt-6 flex items-center gap-4 text-[13.5px]">
+      <div className="mt-6 flex items-center gap-4 text-[0.82rem]">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-[#111111] underline decoration-[#e5e5e5] underline-offset-3 hover:decoration-[#111111]"
+          className="text-[#252525] underline decoration-[#d7d4ce] underline-offset-4 hover:text-[#f94e19] hover:decoration-[#f94e19]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to profile</span>
+          ← Back home
         </Link>
         <Link
-          href="/writing"
-          className="text-[#555555] transition-colors hover:text-[#111111]"
+          href="/blog"
+          className="text-[#5c5c5c] underline decoration-[#d7d4ce] underline-offset-4 hover:text-[#f94e19] hover:decoration-[#f94e19]"
         >
-          Browse writing
+          Blog
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

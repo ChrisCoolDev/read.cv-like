@@ -1,6 +1,8 @@
 import { getCmsPostsWithContent, getCmsProfile } from "@/lib/notion";
 import { buildRssFeedXml } from "@/lib/rss";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const [profile, posts] = await Promise.all([
     getCmsProfile(),

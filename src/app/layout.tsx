@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
-import { Golos_Text, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { getCmsProfile } from "@/lib/notion";
 import "./globals.css";
-
-const golosText = Golos_Text({
-  variable: "--font-golos",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getCmsProfile();
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    profile.site.url ||
+    "https://chris.qalive.online"
+  ).replace(/\/+$/, "");
+
   return {
+    metadataBase: new URL(siteUrl),
     title: {
-      default: profile.site.title,
-      template: `%s — ${profile.name}`,
+      default: `${profile.name} | Full-stack product engineer`,
+      template: `%s | ${profile.name}`,
     },
     description: profile.site.description,
     alternates: {
+      canonical: "/",
       types: {
         "application/rss+xml": [
           {
@@ -33,18 +36,20 @@ export async function generateMetadata(): Promise<Metadata> {
         ],
       },
     },
+    openGraph: {
+      type: "website",
+      url: siteUrl,
+      siteName: profile.name,
+      title: `${profile.name} | Full-stack product engineer`,
+      description: profile.site.description,
+    },
   };
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${golosText.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-screen bg-white text-[#111111] antialiased">
-        <main>{children}</main>
-      </body>
+    <html lang="en" className={jetbrainsMono.variable}>
+      <body className="editorial-page">{children}</body>
     </html>
   );
 }
