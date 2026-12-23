@@ -76,7 +76,7 @@ export default async function BlogPostPage({
           </div>
 
           <header className="mb-8 border-b border-[#d7d4ce] pb-6">
-            <h1 className="text-[1.25rem] font-semibold leading-[1.35] tracking-[-0.02em] text-[#252525]">
+            <h1 className="text-[1.25rem] font-medium leading-[1.35] tracking-[-0.02em] text-[#252525]">
               {post.title}
             </h1>
             {post.subtitle && (

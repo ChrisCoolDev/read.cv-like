@@ -19,7 +19,7 @@
     "description": "Full-stack product engineer designing and building fintech, commerce, and developer tools end to end.",
     "url": "https://chris.qalive.online",
     "authorEmail": "talchrist10@gmail.com",
-    "rssTitle": "Christian Ludovic Talekeufouet — Blog",
+    "rssTitle": "Christian Ludovic Talekeufouet | Blog",
     "rssDescription": "Writing about software, systems, and products I am building."
   },
   "sections": {
@@ -164,6 +164,15 @@
         "organization": "IUT Fotso Victor",
         "location": "Bandjoun",
         "url": "https://www.univ-dschang.org/iutfv-bandjoun/"
+      }
+    ],
+    "interviews": [
+      {
+        "id": "interview-1",
+        "duration": "2026",
+        "title": "Interview with Pavlo Gulab",
+        "description": "Conversation on database internals, query engines, and building reliable data systems for Database Story.",
+        "url": "https://databasestory.com"
       }
     ],
     "reading": [],

@@ -119,7 +119,7 @@ export function buildRssFeedXml(
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
     "  <channel>",
-    `    <title>${escapeXml(profile.site.rssTitle || `${profile.name} — Writing`)}</title>`,
+    `    <title>${escapeXml(profile.site.rssTitle || `${profile.name} | Blog`)}</title>`,
     `    <link>${escapeXml(siteUrl)}</link>`,
     `    <description>${escapeXml(profile.site.rssDescription || profile.about)}</description>`,
     "    <language>en</language>",

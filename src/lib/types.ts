@@ -69,10 +69,19 @@ export interface ProfileData {
     speaking: CVSectionItem[];
     sideProjects: CVSectionItem[];
     education: CVSectionItem[];
+    interviews?: CVSectionItem[];
     reading: CVSectionItem[];
     travels: CVSectionItem[];
     contact: ContactItem[];
   };
+}
+
+export interface InterviewEntry {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  date?: string;
 }
 
 export interface ProjectEntry {

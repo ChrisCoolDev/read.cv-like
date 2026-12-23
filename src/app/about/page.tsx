@@ -84,7 +84,7 @@ export default async function AboutPage() {
                 {profile.sections.education.map((item) => (
                   <li key={item.id}>
                     <strong>{item.title}</strong>
-                    {item.organization && ` — ${item.organization}`}
+                    {item.organization && `, ${item.organization}`}
                     {(item.location || item.duration) && (
                       <span className="text-[#5c5c5c]">
                         {" "}

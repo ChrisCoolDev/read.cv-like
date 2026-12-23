@@ -10,7 +10,7 @@ interface CalloutProps {
 export function Callout({ title, children }: CalloutProps) {
   return (
     <aside className="my-5 border-l-2 border-[#d7d4ce] pl-4 text-[0.8rem] leading-[1.65] text-[#5c5c5c]">
-      {title && <p className="mb-1 font-semibold text-[#252525]">{title}</p>}
+      {title && <p className="mb-1 font-medium text-[#252525]">{title}</p>}
       <div>{children}</div>
     </aside>
   );

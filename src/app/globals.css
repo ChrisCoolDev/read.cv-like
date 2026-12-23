@@ -111,7 +111,7 @@ body.editorial-page {
 .identity strong {
   color: var(--text-color);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -453,6 +453,39 @@ body.editorial-page {
   margin-top: 0.15rem;
 }
 
+.entry-link {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}
+
+.entry-link:hover .project-name,
+.entry-link:focus-visible .project-name {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.entry-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.3rem;
+}
+
+.entry-head {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.entry-date {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 .project-dialog {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -499,7 +532,7 @@ body.editorial-page {
 .project-dialog h3 {
   color: var(--text-color);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.45;
   margin: 1.5rem 0 1rem;
 }
@@ -549,7 +582,7 @@ body.editorial-page {
 .markdown-content h2 {
   color: var(--text-color);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   margin-top: 2rem;
 }
@@ -558,7 +591,7 @@ body.editorial-page {
 .markdown-content h4 {
   color: var(--text-color);
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   margin-top: 1.5rem;
 }
@@ -602,7 +635,7 @@ body.editorial-page {
 
 .markdown-content strong {
   color: var(--text-color);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .markdown-content blockquote {

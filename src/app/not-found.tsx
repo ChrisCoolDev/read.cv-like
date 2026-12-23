@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main className="page-shell pt-24">
       <p className="text-xs text-[#f94e19]">404</p>
-      <h1 className="mt-2 text-lg font-semibold text-[#252525]">
+      <h1 className="mt-2 text-lg font-medium text-[#252525]">
         Page not found
       </h1>
       <p className="mt-2 text-[0.82rem] leading-[1.6] text-[#5c5c5c]">

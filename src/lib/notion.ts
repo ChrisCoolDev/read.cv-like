@@ -10,6 +10,7 @@ import type {
   ContactItem,
   CVSectionItem,
   HeaderSocial,
+  InterviewEntry,
   Post,
   PostSummary,
   ProfileData,
@@ -29,6 +30,7 @@ const DEFAULT_DB_IDS = {
   speaking: "41bda6fa597d8153ba86da8d372b840f",
   sideProjects: "41bda6fa597d8136b6f8f076e3745b77",
   education: "41bda6fa597d81cdb4a3c23c0a8ce081",
+  interviews: "43fda6fa597d81c4974fff12ff7eb68c",
   reading: "41bda6fa597d8119bca6d3ab8c2886a7",
   travels: "41bda6fa597d81b3904ce7a5f2becffd",
   contact: "41bda6fa597d81948d5de3bbe275d20c",
@@ -89,6 +91,7 @@ interface DiscoveredDatabases {
   speaking: string;
   sideProjects: string;
   education: string;
+  interviews: string;
   reading: string;
   travels: string;
   contact: string;
@@ -159,6 +162,8 @@ async function discoverSectionDatabases(): Promise<DiscoveredDatabases> {
       result.sideProjects = block.id;
     } else if (title.includes("education")) {
       result.education = block.id;
+    } else if (title.includes("interview")) {
+      result.interviews = block.id;
     } else if (title.includes("reading") || title.includes("lecture")) {
       result.reading = block.id;
     } else if (
@@ -359,6 +364,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     speakingRows,
     sideProjectRows,
     educationRows,
+    interviewRows,
     readingRows,
     travelsRows,
     contactRows,
@@ -375,6 +381,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     queryPublishedOrderedRows(dbs.speaking),
     queryPublishedOrderedRows(dbs.sideProjects),
     queryPublishedOrderedRows(dbs.education),
+    queryPublishedOrderedRows(dbs.interviews),
     queryPublishedOrderedRows(dbs.reading),
     queryPublishedOrderedRows(dbs.travels),
     queryPublishedOrderedRows(dbs.contact),
@@ -387,6 +394,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     !speakingRows &&
     !sideProjectRows &&
     !educationRows &&
+    !interviewRows &&
     !readingRows &&
     !travelsRows &&
     !contactRows
@@ -530,7 +538,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
       title: name,
       description: about,
       url: siteUrl,
-      rssTitle: `${name} — Writing`,
+      rssTitle: `${name} | Blog`,
     },
     sections: {
       workExperience:
@@ -545,6 +553,18 @@ export async function getCmsProfile(): Promise<ProfileData> {
           : fallback.sections.sideProjects,
       education:
         educationRows !== null ? education : fallback.sections.education,
+      interviews:
+        interviewRows !== null
+          ? interviewRows
+              .map((row) => ({
+                id: row.id,
+                duration: readPlainText(row.properties.Date),
+                title: readPlainText(row.properties.Title),
+                description: readPlainText(row.properties.Description) || undefined,
+                url: readPlainText(row.properties.Link) || undefined,
+              }))
+              .filter((item) => Boolean(item.title))
+          : fallback.sections.interviews ?? [],
       reading: readingRows !== null ? reading : fallback.sections.reading,
       travels: travelsRows !== null ? travels : fallback.sections.travels,
       contact: contactRows !== null ? contact : fallback.sections.contact,
@@ -778,4 +798,17 @@ export function getProjectsList(profile: ProfileData): ProjectEntry[] {
   }
 
   return list;
+}
+
+export function getInterviews(profile: ProfileData): InterviewEntry[] {
+  const source = profile.sections.interviews ?? [];
+  return source
+    .filter((item) => Boolean(item.title))
+    .map((item) => ({
+      id: item.id,
+      title: cleanTitle(item.title),
+      description: item.description?.trim() || "",
+      url: item.url || "https://databasestory.com",
+      date: item.duration?.trim() || undefined,
+    }));
 }
