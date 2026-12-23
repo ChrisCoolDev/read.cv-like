@@ -56,11 +56,11 @@ export default async function BlogPage() {
               {sortedPosts.map((post) => (
                 <li key={post.slug}>
                   <Link href={`/blog/${post.slug}`} className="entry-link">
+                    <time dateTime={post.date} className="entry-date">
+                      {formatDate(post.date)}
+                    </time>
                     <div className="entry-head">
                       <span className="project-name">{post.title}</span>
-                      <time dateTime={post.date} className="entry-date">
-                        {formatDate(post.date)}
-                      </time>
                     </div>
                     {(post.subtitle || post.excerpt) && (
                       <span className="project-description">
@@ -76,7 +76,7 @@ export default async function BlogPage() {
           )}
 
           <a className="more-projects" href="/rss.xml">
-            RSS feed <span aria-hidden="true">→</span>
+            RSS feed
           </a>
         </section>
       </main>

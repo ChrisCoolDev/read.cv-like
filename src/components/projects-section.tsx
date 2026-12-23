@@ -112,7 +112,7 @@ export function ProjectsSection({
 
       {moreHref && (
         <Link className="more-projects" href={moreHref}>
-          Show more projects <span aria-hidden="true">→</span>
+          Show more projects
         </Link>
       )}
     </section>
