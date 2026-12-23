@@ -41,6 +41,11 @@ body.editorial-page {
   min-height: 100dvh;
 }
 
+strong,
+b {
+  font-weight: 500;
+}
+
 ::selection {
   background-color: var(--accent);
   color: #ffffff;

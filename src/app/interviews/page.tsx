@@ -58,12 +58,7 @@ export default async function InterviewsPage() {
                     rel="noopener noreferrer"
                     className="entry-link"
                   >
-                    <div className="entry-head">
-                      <span className="project-name">{interview.title}</span>
-                      {interview.date && (
-                        <span className="entry-date">{interview.date}</span>
-                      )}
-                    </div>
+                    <span className="project-name">{interview.title}</span>
                     {interview.description && (
                       <span className="project-description">
                         {interview.description}
