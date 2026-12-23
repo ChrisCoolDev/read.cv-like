@@ -71,7 +71,7 @@ export default async function BlogPostPage({
               href="/blog"
               className="underline decoration-[#d7d4ce] underline-offset-4 transition-colors hover:text-[#f94e19] hover:decoration-[#f94e19]"
             >
-              ← Blog
+              Blog
             </Link>
           </div>
 
@@ -109,7 +109,7 @@ export default async function BlogPostPage({
               href="/blog"
               className="underline decoration-[#d7d4ce] underline-offset-4 transition-colors hover:text-[#f94e19] hover:decoration-[#f94e19]"
             >
-              ← Back to blog
+              Back to blog
             </Link>
             <a
               href="/rss.xml"

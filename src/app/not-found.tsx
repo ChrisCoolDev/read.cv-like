@@ -15,7 +15,7 @@ export default function NotFound() {
           href="/"
           className="text-[#252525] underline decoration-[#d7d4ce] underline-offset-4 hover:text-[#f94e19] hover:decoration-[#f94e19]"
         >
-          ← Back home
+          Back home
         </Link>
         <Link
           href="/blog"
