@@ -70,10 +70,33 @@ export interface ProfileData {
     sideProjects: CVSectionItem[];
     education: CVSectionItem[];
     interviews?: CVSectionItem[];
+    contributions?: RawContributionRow[];
     reading: CVSectionItem[];
     travels: CVSectionItem[];
     contact: ContactItem[];
   };
+}
+
+export interface RawContributionRow {
+  id: string;
+  project: string;
+  projectDescription?: string;
+  title: string;
+  description: string;
+  url: string;
+}
+
+export interface ContributionItem {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+}
+
+export interface ContributionGroup {
+  projectName: string;
+  description?: string;
+  items: ContributionItem[];
 }
 
 export interface InterviewEntry {

@@ -8,6 +8,7 @@ import { getProfile as getLocalProfile } from "./profile";
 import type {
   Attachment,
   ContactItem,
+  ContributionGroup,
   CVSectionItem,
   HeaderSocial,
   InterviewEntry,
@@ -15,6 +16,7 @@ import type {
   PostSummary,
   ProfileData,
   ProjectEntry,
+  RawContributionRow,
 } from "./types";
 
 const NOTION_API_BASE = "https://api.notion.com/v1";
@@ -31,6 +33,7 @@ const DEFAULT_DB_IDS = {
   sideProjects: "41bda6fa597d8136b6f8f076e3745b77",
   education: "41bda6fa597d81cdb4a3c23c0a8ce081",
   interviews: "43fda6fa597d81c4974fff12ff7eb68c",
+  contributions: "441da6fa597d81f3a751f9b17635ed34",
   reading: "41bda6fa597d8119bca6d3ab8c2886a7",
   travels: "41bda6fa597d81b3904ce7a5f2becffd",
   contact: "41bda6fa597d81948d5de3bbe275d20c",
@@ -92,6 +95,7 @@ interface DiscoveredDatabases {
   sideProjects: string;
   education: string;
   interviews: string;
+  contributions: string;
   reading: string;
   travels: string;
   contact: string;
@@ -164,6 +168,12 @@ async function discoverSectionDatabases(): Promise<DiscoveredDatabases> {
       result.education = block.id;
     } else if (title.includes("interview")) {
       result.interviews = block.id;
+    } else if (
+      title.includes("contribution") ||
+      title.includes("open source") ||
+      title.includes("oss")
+    ) {
+      result.contributions = block.id;
     } else if (title.includes("reading") || title.includes("lecture")) {
       result.reading = block.id;
     } else if (
@@ -365,6 +375,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     sideProjectRows,
     educationRows,
     interviewRows,
+    contributionRows,
     readingRows,
     travelsRows,
     contactRows,
@@ -382,6 +393,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     queryPublishedOrderedRows(dbs.sideProjects),
     queryPublishedOrderedRows(dbs.education),
     queryPublishedOrderedRows(dbs.interviews),
+    queryPublishedOrderedRows(dbs.contributions),
     queryPublishedOrderedRows(dbs.reading),
     queryPublishedOrderedRows(dbs.travels),
     queryPublishedOrderedRows(dbs.contact),
@@ -395,6 +407,7 @@ export async function getCmsProfile(): Promise<ProfileData> {
     !sideProjectRows &&
     !educationRows &&
     !interviewRows &&
+    !contributionRows &&
     !readingRows &&
     !travelsRows &&
     !contactRows
@@ -565,6 +578,24 @@ export async function getCmsProfile(): Promise<ProfileData> {
               }))
               .filter((item) => Boolean(item.title))
           : fallback.sections.interviews ?? [],
+      contributions:
+        contributionRows !== null
+          ? contributionRows
+              .map(
+                (row): RawContributionRow => ({
+                  id: row.id,
+                  project:
+                    readPlainText(row.properties.Project) || "Open Source",
+                  projectDescription:
+                    readPlainText(row.properties.ProjectDescription) ||
+                    undefined,
+                  title: readPlainText(row.properties.Title),
+                  description: readPlainText(row.properties.Description),
+                  url: readPlainText(row.properties.Link) || "#",
+                })
+              )
+              .filter((item) => Boolean(item.title))
+          : fallback.sections.contributions ?? [],
       reading: readingRows !== null ? reading : fallback.sections.reading,
       travels: travelsRows !== null ? travels : fallback.sections.travels,
       contact: contactRows !== null ? contact : fallback.sections.contact,
@@ -811,4 +842,36 @@ export function getInterviews(profile: ProfileData): InterviewEntry[] {
       url: item.url || "https://databasestory.com",
       date: item.duration?.trim() || undefined,
     }));
+}
+
+export function getContributionGroups(
+  profile: ProfileData
+): ContributionGroup[] {
+  const rows = profile.sections.contributions ?? [];
+  const groups = new Map<string, ContributionGroup>();
+
+  for (const row of rows) {
+    const projectName = row.project.trim() || "Open Source";
+    const key = projectName.toLowerCase();
+    let group = groups.get(key);
+    if (!group) {
+      group = {
+        projectName,
+        description: row.projectDescription?.trim() || undefined,
+        items: [],
+      };
+      groups.set(key, group);
+    } else if (!group.description && row.projectDescription?.trim()) {
+      group.description = row.projectDescription.trim();
+    }
+
+    group.items.push({
+      id: row.id,
+      title: row.title.trim(),
+      description: row.description.trim(),
+      url: row.url || "#",
+    });
+  }
+
+  return Array.from(groups.values());
 }

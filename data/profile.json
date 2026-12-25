@@ -175,6 +175,16 @@
         "url": "https://databasestory.com"
       }
     ],
+    "contributions": [
+      {
+        "id": "contrib-1",
+        "project": "Siemens iX",
+        "projectDescription": "Siemens open-source industrial design system and web component library",
+        "title": "Pull Request #3129",
+        "description": "Keep an ix-message-bar constrained inside the chat column layout",
+        "url": "https://github.com/siemens/ix/pull/3129"
+      }
+    ],
     "reading": [],
     "travels": [],
     "contact": [

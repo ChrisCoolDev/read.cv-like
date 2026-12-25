@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 const NAV_ITEMS = [
   { title: "Home", path: "/", external: false },
   { title: "Projects", path: "/projects", external: false },
+  { title: "Contributions", path: "/open-source-contributions", external: false },
   { title: "Interviews", path: "/interviews", external: false },
   { title: "About", path: "/about", external: false },
   { title: "Blog", path: "/blog", external: false },
