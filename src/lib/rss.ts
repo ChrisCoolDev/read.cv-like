@@ -83,7 +83,7 @@ export function buildRssFeedXml(
   const siteUrl = (
     baseUrl ||
     profile.site.url ||
-    "https://chris.qalive.online"
+    "https://portfolio.lchris.xyz"
   ).replace(/\/+$/, "");
   const feedUrl = `${siteUrl}/rss.xml`;
   const lastBuildDate =
