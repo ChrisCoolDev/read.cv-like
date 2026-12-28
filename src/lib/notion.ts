@@ -782,15 +782,6 @@ export function getProjectsList(profile: ProfileData): ProjectEntry[] {
     if (!name || seen.has(key)) continue;
     seen.add(key);
 
-    const localMatch =
-      key.includes("qalive")
-        ? "/images/qalive.png"
-        : key.includes("connecteur360")
-          ? "/images/connecteur360.png"
-          : key.includes("nidouye")
-            ? "/images/nidouye.png"
-            : undefined;
-
     list.push({
       id: item.id,
       name,
@@ -798,7 +789,6 @@ export function getProjectsList(profile: ProfileData): ProjectEntry[] {
       details: item.description?.trim(),
       url: item.url || "https://github.com/ChrisCoolDev",
       duration: item.duration,
-      image: localMatch || item.attachments?.[0]?.src,
     });
   }
 
@@ -813,9 +803,6 @@ export function getProjectsList(profile: ProfileData): ProjectEntry[] {
       continue;
     }
     seen.add(key);
-    const localMatch = key.includes("connecteur360")
-      ? "/images/connecteur360.png"
-      : "/images/nidouye.png";
 
     list.push({
       id: item.id,
@@ -824,7 +811,6 @@ export function getProjectsList(profile: ProfileData): ProjectEntry[] {
       details: item.description?.trim(),
       url: item.url || "https://github.com/ChrisCoolDev",
       duration: item.duration,
-      image: localMatch,
     });
   }
 

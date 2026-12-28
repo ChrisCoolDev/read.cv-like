@@ -80,28 +80,24 @@ export function ProjectsSection({
 
                 <h3 id={`project-title-${index}`}>{project.name}</h3>
 
-                <div className="dialog-copy">
-                  <p>{project.details?.trim() || project.description}</p>
-                </div>
-
-                {project.image && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={project.image}
-                    alt={`${project.name} preview`}
-                    className="dialog-image"
-                    loading="lazy"
-                  />
-                )}
-
                 <a
                   className="project-visit"
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Visit ${project.name} (opens in a new tab)`}
                 >
                   Visit project <span aria-hidden="true">↗</span>
                 </a>
+
+                <div className="dialog-copy">
+                  {(project.details?.trim() || project.description)
+                    .split(/\n\s*\n/)
+                    .filter(Boolean)
+                    .map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph}</p>
+                    ))}
+                </div>
               </dialog>
             </li>
           ))}

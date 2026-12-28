@@ -114,7 +114,6 @@ export interface ProjectEntry {
   details?: string;
   url: string;
   duration?: string;
-  image?: string;
 }
 
 export interface HeaderSocial {
