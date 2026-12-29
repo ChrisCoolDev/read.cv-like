@@ -80,6 +80,15 @@ export function ProjectsSection({
 
                 <h3 id={`project-title-${index}`}>{project.name}</h3>
 
+                <div className="dialog-copy">
+                  {(project.details?.trim() || project.description)
+                    .split(/\n\s*\n/)
+                    .filter(Boolean)
+                    .map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph}</p>
+                    ))}
+                </div>
+
                 <a
                   className="project-visit"
                   href={project.url}
@@ -89,15 +98,6 @@ export function ProjectsSection({
                 >
                   Visit project <span aria-hidden="true">↗</span>
                 </a>
-
-                <div className="dialog-copy">
-                  {(project.details?.trim() || project.description)
-                    .split(/\n\s*\n/)
-                    .filter(Boolean)
-                    .map((paragraph, paragraphIndex) => (
-                      <p key={paragraphIndex}>{paragraph}</p>
-                    ))}
-                </div>
               </dialog>
             </li>
           ))}
